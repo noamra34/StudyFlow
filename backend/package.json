@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "node --watch --env-file-if-exists=.env src/server.ts",
     "build": "tsc",
-    "start": "node --env-file-if-exists=.env dist/backend/src/server.js"
+    "start": "node --env-file-if-exists=.env dist/backend/src/server.js",
+    "upload:summary": "node --env-file-if-exists=.env scripts/upload-summary.ts"
   },
   "dependencies": {
     "cors": "^2.8.6",

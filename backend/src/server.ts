@@ -6,6 +6,8 @@ import cors from 'cors';
 import { health } from './routes/health.ts';
 import { degrees } from './routes/degrees.ts';
 import { years } from './routes/years.ts';
+import { courses } from './routes/courses.ts';
+import { materials } from './routes/materials.ts';
 
 const app = express();
 
@@ -24,6 +26,8 @@ app.use(express.json());
 app.use('/api', health);
 app.use('/api', degrees);
 app.use('/api', years);
+app.use('/api', courses);
+app.use('/api', materials);
 
 // Unknown route
 app.use((_req, res) => {

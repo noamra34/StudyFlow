@@ -90,3 +90,18 @@ export async function getCoursesByYear(
 
   return result.rows;
 }
+
+
+export async function courseExists(
+  db: Pool,
+  courseId: number
+): Promise<boolean> {
+
+  const result = await db.query<{ exists: boolean }>(`
+    SELECT EXISTS (
+      SELECT 1 FROM course WHERE id = $1
+    ) AS exists
+  `, [courseId]);
+
+  return result.rows[0].exists;
+}
