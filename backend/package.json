@@ -8,13 +8,15 @@
     "start": "node --env-file-if-exists=.env dist/backend/src/server.js"
   },
   "dependencies": {
+    "cors": "^2.8.6",
     "express": "^5",
     "pg": "^8"
   },
   "devDependencies": {
-    "typescript": "^5.9",
-    "@types/node": "^24",
+    "@types/cors": "^2.8.19",
     "@types/express": "^5",
-    "@types/pg": "^8"
+    "@types/node": "^24",
+    "@types/pg": "^8",
+    "typescript": "^5.9"
   }
 }
