@@ -1,0 +1,11 @@
+{
+  "name": "studyflow-database",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "seed": "node seed.ts",
+    "test:connection": "node test-connection.ts"
+  },
+  "dependencies": { "pg": "^8" },
+  "devDependencies": { "@types/pg": "^8" }
+}
