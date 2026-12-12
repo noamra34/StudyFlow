@@ -1,0 +1,33 @@
+{
+  "/api/health": {
+    "status": "ok"
+  },
+  "/api/degrees": [
+    {
+      "id": 1,
+      "name": "מדעי המחשב"
+    }
+  ],
+  "/api/degrees/1/years": [
+    {
+      "id": 11,
+      "degreeId": 1,
+      "yearNumber": 1
+    }
+  ],
+  "/api/years/11/courses": [
+    {
+      "id": 101,
+      "name": "אלגוריתמים",
+      "courseCode": "DEMO-101"
+    }
+  ],
+  "/api/courses/101/summaries": [
+    {
+      "id": 501,
+      "courseId": 101,
+      "title": "סיכום לדוגמה",
+      "openUrl": "/api/materials/501/file"
+    }
+  ]
+}
