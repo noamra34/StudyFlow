@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 370">
+<defs>
+<linearGradient id="b"><stop stop-color="#25396d"/><stop offset="1" stop-color="#101c46"/></linearGradient>
+<linearGradient id="g"><stop stop-color="#44dcbf"/><stop offset="1" stop-color="#05998c"/></linearGradient>
+<g id="book" stroke="#172850" stroke-width="3" stroke-linejoin="round"><path d="M95 215l132-54 203 35v51l-134 54-201-34q-27-30 0-52" fill="currentColor"/><path d="M296 258l134-55v37l-134 54q-16-16 0-36" fill="#fffbea"/><path d="M95 215l201 36 134-55M296 251q-24 22 0 50" fill="none"/><path d="M118 224q-13 17 0 39m11-37q-13 17 0 39" stroke="#fff" opacity=".65" fill="none"/><path d="M310 265l112-46m-99 52 86-35" stroke="#ddd5c0" stroke-width="2"/></g>
+<path id="star" d="M0-20Q2-2 17 0Q2 2 0 20Q-2 2-17 0Q-2-2 0-20" fill="#ffbd42" stroke="#172850" stroke-width="2"/>
+</defs>
+<ellipse cx="260" cy="320" rx="205" ry="19" fill="#afa1eb" opacity=".4"/>
+<path d="M114 269C-40 205 117 95 257 100S559 198 440 258" stroke="#7560c1" stroke-dasharray="6 7" stroke-width="2" fill="none"/>
+<use href="#star" x="74" y="110"/><use href="#star" x="452" y="165"/><use href="#star" x="380" y="48"/>
+<use href="#book" color="#8060ea" y="28"/><use href="#book" color="#ffbd46" transform="translate(515 -24) scale(-1 1)"/><use href="#book" color="url(#g)" y="-77" x="4"/>
+<g stroke="#142349" stroke-width="3" stroke-linejoin="round">
+<path d="M344 165l22-9v47l-11-5-11 14z" fill="#fa7867"/>
+<path d="M159 84l6 65q68 65 177-5l5-65" fill="url(#b)"/>
+<path d="M89 76L250 20l168 55-162 64z" fill="#5038c5"/>
+<path d="M89 76v8l167 64 162-65v-8l-162 64z" fill="#15234b"/>
+<path d="M256 75L129 96v54" fill="none" stroke="#ffbe38" stroke-width="5"/>
+<ellipse cx="256" cy="74" rx="12" ry="6" fill="#fac451"/>
+<path d="M128 141q-12 10-14 42l25 2q1-28-11-44" fill="#ffb834"/><circle cx="129" cy="141" r="7" fill="#ffd560"/>
+<g transform="translate(399 319) rotate(-69)"><path d="M0 0l33-10h173q14 10 0 20H33z" fill="#ffbd44"/><path d="M184-10h22q14 10 0 20h-22" fill="#fa8274"/><path d="M0 0l33-10v20z" fill="#ffedc8"/><path d="M0 0l13-4v8zM173-10v20" fill="#16254a"/></g></g>
+</svg>
