@@ -32,21 +32,19 @@ To organize the files by course for your app, process the JSON array returned by
 
 ## 3. Instructions to Run the POC
 
-1. **Initialize a project folder:**
+a. **Initialize a project folder:**
    ```bash
    mkdir cs26-poc
    cd cs26-poc
    npm init -y
    ```
 
-2. **Install TypeScript & `tsx`** (to run TypeScript directly without manual compiling):
+b. **Install TypeScript & `tsx`** (to run TypeScript directly without manual compiling):
    ```bash
    npm install -D typescript tsx @types/node
    ```
 
-3. **Save the code above** into a file named `poc.ts`.
-
-4. **Execute the script:**
+c. **Execute the script:**
    ```bash
    npx tsx poc.ts
    ```
