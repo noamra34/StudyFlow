@@ -42,6 +42,11 @@ import {
   CheckCircle,
 } from "lucide-react";
 import { HIT } from "./data";
+import { courseKey as key, migrateCustomCourses } from "./utils/courseIdentity";
+import { Practice } from "./components/Practice";
+import { createMockPracticeService } from "./services/mockPracticeService";
+import { SummaryUpload } from "./components/SummaryUpload";
+import { createSummaryService } from "./services/summaryService";
 import "@fontsource/heebo/hebrew-400.css";
 import "@fontsource/heebo/hebrew-700.css";
 import "./style.css";
@@ -273,6 +278,7 @@ function App() {
   return <Dashboard profile={profile} exit={() => P(null)} />;
 }
 function Dashboard({ profile, exit }) {
+  const [summaries] = state(createSummaryService);
   const hit = true; // HIT הוא המוסד היחיד כרגע
   const myYear = profile[4] || "א";
   const preferred = profile[1] + (profile[2] === "שני" ? " · שני" : "");
@@ -289,9 +295,11 @@ function Dashboard({ profile, exit }) {
     [limit, L] = state(18),
     [fav, F] = state(false);
   const [saved, update] = state<any>(() =>
-    JSON.parse(
-      localStorage.getItem("learning-v2") ||
-        '{"done":{},"stars":[],"custom":[]}',
+    migrateCustomCourses(
+      JSON.parse(
+        localStorage.getItem("learning-v2") ||
+          '{"done":{},"stars":[],"custom":[]}',
+      ),
     ),
   );
   function save(p) {
@@ -299,7 +307,6 @@ function Dashboard({ profile, exit }) {
     update(v);
     localStorage.setItem("learning-v2", JSON.stringify(v));
   }
-  const key = (x) => JSON.stringify([x.program, x.edition, x.code, x.title]);
   const star = (x) => saved.stars.includes(key(x));
   const group = program || (!all ? preferred : "");
   const base =
@@ -415,7 +422,11 @@ function Dashboard({ profile, exit }) {
               )}
             </div>
             <Room
-              name={(course.code || "—") + " " + course.title}
+              summaries={summaries}
+              courseId={summaries.courseId(key(course))}
+              key={key(course)}
+              courseCode={String(course.code ?? "")}
+              title={course.title}
               back={() => C(null)}
               done={saved.done[key(course)] || []}
               save={(v) => save({ done: { ...saved.done, [key(course)]: v } })}
@@ -527,6 +538,7 @@ function Dashboard({ profile, exit }) {
                             year: year || "א",
                             semester: sem,
                             school: profile[0],
+                            customId: crypto.randomUUID(),
                             code: "אישי",
                           },
                         ],
@@ -618,15 +630,15 @@ function Meter({ done }) {
     </div>
   );
 }
-function Room({ name, back, done, save }) {
+function Room({ courseCode, title, back, done, save, summaries, courseId }) {
+  const [practice] = state(() => createMockPracticeService(courseId, courseCode));
   const [t, T] = state(0),
     [query, A] = state(""),
     [mode, M] = state(false),
     [answer, B] = state(""),
     [index, I] = state(0),
     [custom, U] = state<any[]>([]);
-  const title = name.slice(name.indexOf(" ") + 1);
-  const sample = /61101|61104|60172|60033/.test(name);
+  const sample = /^(61101|61104|60172|60033)$/.test(courseCode);
   const docs = [
     ...(sample
       ? [
@@ -697,6 +709,7 @@ function Room({ name, back, done, save }) {
       </footer>
       <article className="panel">
         <h2>{tabs[t]}</h2>
+        <SummaryUpload key={courseId} service={summaries} courseId={courseId} active={t === 0} />
         {t < 2 && (
           <>
             <p>חומרי הדגמה · קובצי טקסט זמינים עד יציאה מהקורס</p>
@@ -768,64 +781,67 @@ function Room({ name, back, done, save }) {
         )}
         {t === 2 && (
           <>
-            <p>הדגמה מקומית · שאלות השלמה ממשפטים בסיכומים</p>
-            {item ? (
-              <>
-                <nav>
-                  {["אמריקאיות", "פתוחות"].map((x, i) => (
-                    <button
-                      className={+mode === i ? "active" : ""}
-                      key={x}
-                      onClick={() => {
-                        M(!!i);
-                        B("");
-                      }}
-                    >
-                      {x}
-                    </button>
-                  ))}
-                </nav>
-                <b>
-                  {mode
-                    ? "הסבירו במילים שלכם את המשפט והשלימו את המושג החסר"
-                    : "מה המושג החסר?"}
-                </b>
-                <h3>____ {item.s.slice(word.length)}</h3>
-                {mode ? (
-                  <>
-                    <textarea key={index} placeholder="התשובה שלי" />
-                    <button onClick={() => B(word)}>הצגת פתרון להשוואה</button>
-                  </>
-                ) : (
-                  opts.map((x) => (
-                    <button className="option" key={x} onClick={() => B(x)}>
-                      {x}
-                    </button>
-                  ))
-                )}
-                {answer && (
-                  <blockquote>
+            <Practice key={courseId} courseId={courseId} service={practice} />
+            <details>
+              <summary>תרגול מקומי · שאלות השלמה מהסיכומים</summary>
+              {item ? (
+                <>
+                  <nav>
+                    {["אמריקאיות", "פתוחות"].map((x, i) => (
+                      <button
+                        className={+mode === i ? "active" : ""}
+                        key={x}
+                        onClick={() => {
+                          M(!!i);
+                          B("");
+                        }}
+                      >
+                        {x}
+                      </button>
+                    ))}
+                  </nav>
+                  <b>
                     {mode
-                      ? "מקור להשוואה"
-                      : answer === word
-                        ? "נכון!"
-                        : "התשובה היא " + word}{" "}
-                    · {item.src}
-                    <p>{item.s}</p>
-                    <button
-                      onClick={() => {
-                        I(index + 1);
-                        B("");
-                      }}
-                    >
-                      לשאלה הבאה ←
-                    </button>
-                  </blockquote>
-                )}
-              </>
-            ) : (
-              <p>הוסיפו סיכום עם משפטים מלאים בכרטיסיית הסיכומים.</p>
-            )}
+                      ? "הסבירו במילים שלכם את המשפט והשלימו את המושג החסר"
+                      : "מה המושג החסר?"}
+                  </b>
+                  <h3>____ {item.s.slice(word.length)}</h3>
+                  {mode ? (
+                    <>
+                      <textarea key={index} placeholder="התשובה שלי" />
+                      <button onClick={() => B(word)}>הצגת פתרון להשוואה</button>
+                    </>
+                  ) : (
+                    opts.map((x) => (
+                      <button className="option" key={x} onClick={() => B(x)}>
+                        {x}
+                      </button>
+                    ))
+                  )}
+                  {answer && (
+                    <blockquote>
+                      {mode
+                        ? "מקור להשוואה"
+                        : answer === word
+                          ? "נכון!"
+                          : "התשובה היא " + word}{" "}
+                      · {item.src}
+                      <p>{item.s}</p>
+                      <button
+                        onClick={() => {
+                          I(index + 1);
+                          B("");
+                        }}
+                      >
+                        לשאלה הבאה ←
+                      </button>
+                    </blockquote>
+                  )}
+                </>
+              ) : (
+                <p>הוסיפו סיכום עם משפטים מלאים בכרטיסיית הסיכומים.</p>
+              )}
+            </details>
           </>
         )}
         {t !== 4 && (

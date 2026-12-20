@@ -613,3 +613,57 @@ progress::-webkit-progress-value {
   border-radius: 12px;
   padding: 10px 14px;
 }
+
+.summary-upload {
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid #dee6ee;
+  padding-bottom: 22px;
+  margin-bottom: 22px;
+}
+.summary-upload form p {
+  text-align: start;
+}
+.summary-upload .check input {
+  flex-shrink: 0;
+}
+.summary-upload .primary {
+  margin-top: 0;
+}
+.summary-upload button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+.summary-upload [role="alert"] {
+  color: #34258d;
+  font-weight: 700;
+}
+.summary-upload [role="status"]:not(:empty) {
+  margin-top: 12px;
+}
+.summary-upload ul {
+  list-style: none;
+  padding: 0;
+}
+.summary-upload li {
+  padding: 10px 0;
+  border-top: 1px solid #dee6ee;
+}
+
+.practice-incorrect {
+  background: #fef0f0;
+}
+.practice-incorrect > b,
+.practice-incorrect > p {
+  color: #862424;
+}
+.practice-submit {
+  margin-inline: auto;
+  width: min(100%, 240px);
+  padding: 15px 22px;
+  font-size: 18px;
+}
+.practice-submit:disabled {
+  background: var(--green);
+  opacity: 0.5;
+  cursor: not-allowed;
+}
